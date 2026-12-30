@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mostafiz00007rahman-sys.github.io/sitemap.xml
