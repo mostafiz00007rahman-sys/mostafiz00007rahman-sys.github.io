@@ -763,6 +763,12 @@ a.social-item{color:inherit}
   .scroll-cue{display:none}
   .cursor-dot,.cursor-ring,.mouse-glow{display:none!important}
 }
+/* NAV-FIXED-FIX: nav always pinned on scroll */
+
+html,body{overflow-x:clip}
+nav#topbar{position:fixed;top:var(--nav-top);left:0;right:0;z-index:1000;transform:none}
+html.anim nav#topbar{animation:navIn .8s cubic-bezier(.16,.84,.24,1) backwards}
+
 </style>
 <script>document.documentElement.classList.add('anim');setTimeout(function(){document.documentElement.classList.add('loaded')},2600);</script>
 <meta name="robots" content="index,follow">
