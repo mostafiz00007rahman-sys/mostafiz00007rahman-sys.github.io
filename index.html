@@ -782,7 +782,8 @@ html.anim nav#topbar{animation:navIn .8s cubic-bezier(.16,.84,.24,1) backwards}
 #chatWrap .wa-actions .wa-btn{min-height:36px;padding:8px 13px;font-size:12px;white-space:nowrap}
 #chatWrap .chat-body{flex:1 1 auto;min-height:0;padding:16px 16px 6px}
 #chatWrap .chat-form{flex:none;padding:10px 12px}
-#chatWrap .chat-foot{flex:none;padding:7px 10px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chatWrap .chat-foot{display:none}
+body:has(#modal.open) #chatWrap{display:none}
 #modal{z-index:900}
 #modal .sheet{top:calc(50% + 42px);width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 108px);padding:20px 28px 34px}
 #modal .sheet .close{position:sticky;top:0;z-index:6;display:grid;place-items:center;width:44px;height:44px;margin:0 0 12px auto;background:#26272d;box-shadow:0 10px 24px -10px rgba(0,0,0,.9)}
