@@ -769,6 +769,38 @@ html,body{overflow-x:clip}
 nav#topbar{position:fixed;top:var(--nav-top);left:0;right:0;z-index:1000;transform:none}
 html.anim nav#topbar{animation:navIn .8s cubic-bezier(.16,.84,.24,1) backwards}
 
+/* CHAT + MODAL FIX 2027-01-01: message area boro, cross nav-er upore */
+#chatWrap{z-index:800}
+#chatWrap .chat-panel{padding:0;width:min(432px,calc(100vw - 20px));height:min(680px,calc(100dvh - 190px))}
+#chatWrap .chat-head{flex:none;padding:12px 16px}
+#chatWrap .chat-head img{width:40px;height:40px}
+#chatWrap .wa-bar{flex:none;padding:8px 12px;gap:9px}
+#chatWrap .wa-bar .wa-ic{width:32px;height:32px}
+#chatWrap .wa-bar .wa-ic svg{width:18px;height:18px}
+#chatWrap .wa-bar p{font-size:12.5px}
+#chatWrap .wa-actions{flex-direction:row;gap:6px}
+#chatWrap .wa-actions .wa-btn{min-height:36px;padding:8px 13px;font-size:12px;white-space:nowrap}
+#chatWrap .chat-body{flex:1 1 auto;min-height:0;padding:16px 16px 6px}
+#chatWrap .chat-form{flex:none;padding:10px 12px}
+#chatWrap .chat-foot{flex:none;padding:7px 10px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#modal{z-index:900}
+#modal .sheet{top:calc(50% + 42px);width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 108px);padding:20px 28px 34px}
+#modal .sheet .close{position:sticky;top:0;z-index:6;display:grid;place-items:center;width:44px;height:44px;margin:0 0 12px auto;background:#26272d;box-shadow:0 10px 24px -10px rgba(0,0,0,.9)}
+@media(max-width:560px){
+  #chatWrap{right:8px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #chatWrap .chat-panel{bottom:72px;width:calc(100vw - 16px);height:calc(100dvh - 176px);border-radius:18px}
+  #chatWrap .chat-head{padding:10px 14px;gap:10px}
+  #chatWrap .chat-head img{width:38px;height:38px}
+  #chatWrap .chat-head b{font-size:15px}
+  #chatWrap .wa-bar{padding:7px 10px}
+  #chatWrap .wa-bar p span{display:none}
+  #chatWrap .wa-actions .wa-btn{padding:8px 11px}
+  #chatWrap .chat-body{padding:14px 13px 4px}
+  #chatWrap .chat-foot{display:none}
+  #modal .sheet{width:calc(100vw - 16px);max-height:calc(100dvh - 100px);padding:14px 18px 28px;border-radius:18px}
+  #modal .sheet .close{width:44px;height:44px}
+}
+
 </style>
 <script>document.documentElement.classList.add('anim');setTimeout(function(){document.documentElement.classList.add('loaded')},2600);</script>
 <meta name="robots" content="index,follow">
@@ -1525,6 +1557,8 @@ grid.addEventListener('click',function(e){
  document.getElementById('mProblem').textContent=c.problem;
  document.getElementById('mUx').innerHTML=c.ux.map(function(u){return '<li>'+u+'</li>'}).join('');
  document.getElementById('mDeliv').textContent=c.deliv;
+ var navEl=document.getElementById('topbar'); if(navEl)navEl.classList.remove('menu-open');
+ var chatEl2=document.getElementById('chatWrap'); if(chatEl2)chatEl2.classList.remove('open');
  modal.classList.add('open'); document.body.style.overflow='hidden';
 });
 function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
@@ -2103,6 +2137,11 @@ function showPage(page,targetId,push){
   });
   var nav=document.getElementById('topbar');
   if(nav)nav.classList.remove('menu-open');
+  var modalEl=document.getElementById('modal');
+  if(modalEl)modalEl.classList.remove('open');
+  document.body.style.overflow='';
+  var chatEl=document.getElementById('chatWrap');
+  if(chatEl)chatEl.classList.remove('open');
   var root=document.documentElement,prev=root.style.scrollBehavior;
   root.style.scrollBehavior='auto';
   var target=targetId?document.getElementById(targetId):null;
